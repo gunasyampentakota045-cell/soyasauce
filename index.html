@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home Automation</title>
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background:#111;
+  color:white;
+}
+
+button{
+  padding:15px 30px;
+  margin:15px;
+  font-size:20px;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+
+</head>
+
+
+<body>
+
+<h1>Home Automation System</h1>
+
+<h2>LED Control</h2>
+
+<button onclick="controlLED(1)">
+LED ON
+</button>
+
+
+<button onclick="controlLED(0)">
+LED OFF
+</button>
+
+
+<p id="status">
+Status: Ready
+</p>
+
+
+
+<script type="module">
+
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+
+import { getDatabase, ref, set }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+
+// Firebase Configuration
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyBQhHv5X1E3wmyiRTuSOik7uaqBQCRXPEU",
+
+authDomain:
+"home-automation-system-54002.firebaseapp.com",
+
+databaseURL:
+"https://home-automation-system-54002-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+projectId:
+"home-automation-system-54002",
+
+storageBucket:
+"home-automation-system-54002.appspot.com",
+
+messagingSenderId:
+"94912112745",
+
+appId:
+"1:94912112745:web:2791d3501dc12ea7755af8"
+
+};
+
+
+
+// Start Firebase
+
+const app = initializeApp(firebaseConfig);
+
+const database = getDatabase(app);
+
+
+
+// LED Control Function
+
+window.controlLED = function(value){
+
+set(ref(database,"led"),value);
+
+
+if(value==1){
+
+document.getElementById("status").innerHTML =
+"Status: LED ON";
+
+}
+
+else{
+
+document.getElementById("status").innerHTML =
+"Status: LED OFF";
+
+}
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
